@@ -59,7 +59,7 @@
         <h2 class="text-xl font-bold text-slate-900 mb-1">Lacak Status Cucian Anda</h2>
         <p class="text-sm text-slate-500 mb-4">Cari berdasarkan kode nota (contoh: RAVF-20261205-001), nama pelanggan, atau nomor HP.</p>
 
-        <form action="{{ route('home') }}" method="GET" class="flex flex-col sm:flex-row gap-3">
+        <form action="{{ auth()->check() ? route('home') : route('login') }}" method="GET" class="flex flex-col sm:flex-row gap-3">
             <input
                 type="text"
                 name="q"
@@ -68,7 +68,7 @@
                 class="flex-1 rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500"
             >
             <button type="submit" class="bg-slate-900 hover:bg-slate-800 text-white font-semibold px-6 py-2.5 rounded-xl text-sm transition cursor-pointer">
-                Lacak Pesanan
+                {{ auth()->check() ? 'Lacak Pesanan' : 'Masuk untuk Lacak Pesanan' }}
             </button>
         </form>
 
