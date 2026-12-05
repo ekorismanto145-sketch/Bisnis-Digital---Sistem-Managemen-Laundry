@@ -8,13 +8,8 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Route;
 
-// 1. Halaman Utama -> Arahkan ke Dashboard (jika login) atau Login (jika guest)
-Route::get('/', function () {
-    return auth()->check()
-        ? redirect()->route('dashboard')
-        : redirect()->route('login');
-})->name('home');
-
+// 1. Halaman Utama -> Langsung ke Beranda
+Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/beranda', [HomeController::class, 'index'])->name('beranda');
 
 // 2. Autentikasi (Login & Register)
